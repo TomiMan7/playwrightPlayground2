@@ -1,17 +1,5 @@
 import { Page, Locator } from '@playwright/test';
-
-export interface SignUpData {
-  name: string;
-  email: string;
-  password: string;
-  firstname: string;
-  lastname: string;
-  address: string;
-  state: string;
-  city: string;
-  zipCode: string;
-  mobileNumber: string;
-}
+import type { SignUpData } from '../../src/test-data/ui-sign-up-data-factory';
 
 export class LoginSignUpPOM {
   readonly page: Page;

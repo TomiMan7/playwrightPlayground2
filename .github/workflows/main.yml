@@ -43,7 +43,7 @@ jobs:
   test:
     name: Test (Shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
     needs: lint-and-format
-    if: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/master' }}
+    if: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     env:
       UI_URL: ${{ secrets.UI_URL }}
@@ -90,8 +90,8 @@ jobs:
   allure-report:
     name: Generate & Publish Allure Report
     needs: test
-    # Only run for master, service, and ui branches
-    if: ${{ !cancelled() && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/service' || github.ref == 'refs/heads/ui') }}
+    # Only run for main, service, and ui branches
+    if: ${{ !cancelled() && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/service' || github.ref == 'refs/heads/ui') }}
     runs-on: ubuntu-latest
     environment:
       name: gh-pages

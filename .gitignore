@@ -437,3 +437,4 @@ FodyWeavers.xsd
 /allure-results/
 /allure-report/
 .customerAuth.json
+.DS_Store

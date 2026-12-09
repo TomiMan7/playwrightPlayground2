@@ -1,25 +1,32 @@
-import { test as setup } from '@playwright/test'; //use fixtures for this
+import { test as setup } from '../../src/fixtures/fixtures';
 import { readFile, writeFile } from 'node:fs/promises';
 import { SignUpDataFactory } from '../../src/test-data/ui-sign-up-data-factory';
-import { LoginSignUpPOM } from '../pom/login-sign-up';
+import { Logger } from '../../src/utils/logger';
 
-setup('Setup for the auth tests', async ({ page, context }) => {
+const logger = new Logger('auth.setup');
+
+setup('Setup for the auth tests', async ({ loginPage, context }) => {
   const signUpData = SignUpDataFactory.createSignUpData();
   const customerAuthFile = '.customerAuth.json';
   const authState = {
     email: signUpData.email,
     password: signUpData.password,
   };
-  const pom = new LoginSignUpPOM(page);
 
-  await pom.completeSignup(signUpData);
+  logger.info(`Signing up a new customer: ${signUpData.email}`);
+  await loginPage.completeSignup(signUpData);
+  logger.info('Sign up completed');
 
   //store cookies and credentials
+  logger.info(`Saving storage state to ${customerAuthFile}`);
   await context.storageState({ path: customerAuthFile });
 
   const existingAuth = await readFile(customerAuthFile, 'utf8')
     .then(JSON.parse)
-    .catch(() => ({}));
+    .catch((error) => {
+      logger.warn('Could not read existing auth file, continuing with credentials only:', error);
+      return {};
+    });
   await writeFile(
     customerAuthFile,
     JSON.stringify(
@@ -32,4 +39,5 @@ setup('Setup for the auth tests', async ({ page, context }) => {
     ),
     'utf8'
   );
+  logger.info('Customer credentials saved');
 });
