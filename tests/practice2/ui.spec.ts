@@ -25,21 +25,35 @@ test.describe('auth tests', () => {
     });
   });
 
-  //still blocked as of 2026.12.5
-  /*
-  test('Add items to cart via API validate them on UI', async ({ request, productsPage, shoppingApi}) => {
+  // Product 9 returns an HTTP 500 on add_to_cart on the demo site, so it is excluded from the range
+  test('Add items to cart via API validate them on UI', async ({ page, productsPage, cartPage }) => {
+    const itemId = SignUpDataFactory.createProductId(7, 8);
+    logger.info(`Using product id: ${itemId}`);
 
-    const itemId1 = SignUpDataFactory.createProductId(2, 3);
-    const itemId2 = SignUpDataFactory.createProductId(4, 6);
+    await test.step('Load the site so the browser session has its cookies', async () => {
+      await productsPage.goToSpecificProductInfoPageAndCloseAdIfVisible(itemId);
+    });
 
-    //Blocked by cloudeflare
-    await shoppingApi.addItemToCartViaAPI(itemId1);
-    await shoppingApi.addItemToCartViaAPI(itemId2);
+    await test.step('Add the item to the cart using the browser session', async () => {
+      const result = await page.evaluate(async (id) => {
+        const res = await fetch(`/add_to_cart/${id}?quantity=1`, {
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        });
+        return { status: res.status, url: res.url, body: (await res.text()).slice(0, 300) };
+      }, itemId);
 
-    await productsPage.goToCartPage();
-    //add checks if workaround is found
+      logger.debug(`Add to cart: ${result.status} ${result.url}`);
+      if (result.status !== 200) {
+        logger.warn(`Add to cart failed: ${result.status} ${result.url} ${result.body}`);
+      }
+      expect(result.status).toBe(200);
+    });
+
+    await test.step('Validate the item in the cart on the UI', async () => {
+      await productsPage.goToCartPage();
+      expect(await cartPage.getCartItemQuantity(itemId)).toBe('1');
+    });
   });
-  */
 
   test('Add items to cart, via ui, then validate them on the checkout page', async ({ productsPage, productInfoPage, checkoutPage, cartPage }) => {
     const itemId1 = SignUpDataFactory.createProductId(1, 3);

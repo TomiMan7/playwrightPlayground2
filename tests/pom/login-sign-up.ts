@@ -1,5 +1,6 @@
 import { Page, Locator } from '@playwright/test';
 import type { SignUpData } from '../../src/test-data/ui-sign-up-data-factory';
+import { requireEnv } from '../../src/utils/env';
 
 export class LoginSignUpPOM {
   readonly page: Page;
@@ -60,7 +61,7 @@ export class LoginSignUpPOM {
    * @returns a promise that resolves once the login page has loaded
    */
   async gotoLoginPage() {
-    const url = process.env.UI_URL;
+    const url = requireEnv('UI_URL');
     await this.page.goto(url + '/login');
   }
 

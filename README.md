@@ -190,7 +190,7 @@ npm run test:setup:ui
 
 ## CI/CD
 
-This project uses **GitHub Actions** for continuous integration and deployment. Linting runs on every push to any branch, while the full pipeline runs on pushes to `master` and on pull requests.
+This project uses **GitHub Actions** for continuous integration and deployment. Linting runs on every push to any branch, while the full pipeline runs on pushes to `main` and on pull requests.
 
 ### Pipeline Overview
 
@@ -202,12 +202,12 @@ This project uses **GitHub Actions** for continuous integration and deployment. 
 
 ### Details
 
-- **Triggers:** Lint runs on every push to any branch; Test and Allure Report run on pushes to `master` and on pull requests
+- **Triggers:** Lint runs on every push to any branch; Test and Allure Report run on pushes to `main` and on pull requests
 - **Node.js:** Uses Node.js version 24 with npm caching
 - **Testing:** Executes Playwright tests sharded across 4 runners for faster feedback
 - **Artifacts:** Uploads Allure results and Playwright traces (retained for 30 days)
 - **Reporting:** Generates an Allure report with historical trend data per branch
-- **Deployment:** Publishes the Allure report to GitHub Pages (per-branch subfolder) for the `master`, `service`, and `ui` branches
+- **Deployment:** Publishes the Allure report to GitHub Pages (per-branch subfolder) for the `main`, `service`, and `ui` branches
 - **Summary:** Adds a direct link to the published report in the workflow summary
 
 ---

@@ -23,3 +23,4 @@ Anything involving design choices, test strategy, or deciding what to cover was 
 - Reviewing and cleaning up all code before it went into the repo
 - **Repetitive page object code:** AI generated boilerplate such as constructors, locator declarations and doc comments.
 - **Unfamiliar Playwright features:** AI explained how certain APIs behave and gave small examples. This was faster than digging through docs for every detail, though I still checked the docs when something wasn't clear.
+- Fixing test that was blocked by CloudFlare, and helping with eliminating flakyness in the same test.

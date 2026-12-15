@@ -1,20 +1,24 @@
 import { APIRequestContext } from '@playwright/test';
+import { requireEnv } from '../utils/env';
 
 export class ShoppingApi {
   constructor(
     private readonly request: APIRequestContext,
-    private readonly baseUrl: string = process.env.UI_URL as string
+    private readonly baseUrl: string = requireEnv('UI_URL')
   ) {}
 
   /**
    * Adds an item to the cart via an API call
    * @param itemId id of the item to add to the cart
+   * @param quantity number of items to add, defaults to 1
    * @returns API response of the add-to-cart operation
    */
-  async addItemToCartViaAPI(itemId: number) {
-    return this.request.post(this.baseUrl + `/add_to_cart/${itemId}`, {
-      form: {
-        itemId,
+  async addItemToCartViaAPI(itemId: number, quantity = 1) {
+    return this.request.get(`${this.baseUrl}/add_to_cart/${itemId}`, {
+      params: { quantity },
+      headers: {
+        'X-Requested-With': 'XMLHttpRequest',
+        Referer: `${this.baseUrl}/product_details/${itemId}`,
       },
     });
   }
